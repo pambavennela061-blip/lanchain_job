@@ -73,7 +73,7 @@ if not GOOGLE_API_KEY:
 
 llm = ChatGoogleGenerativeAI(
     model="gemma-4-31b-it",
-    google_api_key=GOOGLE_API_Key,
+    google_api_key=GOOGLE_API_KEY,
     temperature=0.3
 )
 
