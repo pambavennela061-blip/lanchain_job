@@ -60,7 +60,16 @@ tools = [job_advice]
 # -----------------------------
 # 2. Initialize Model
 # -----------------------------
-Gemini_API_Key = os.environ.get("GOOGLE_API_Key")
+GOOGLE_API_KEY = (
+    os.getenv("GOOGLE_API_KEY")
+    or os.getenv("GEMINI_API_KEY")
+    or os.getenv("GOOGLE_API")
+)
+if not GOOGLE_API_KEY:
+    raise RuntimeError(
+        "Google Gemini API key not found. "
+        "Please add GOOGLE_API_KEY in Render Environment Variables."
+    )
 
 llm = ChatGoogleGenerativeAI(
     model="gemma-4-31b-it",
