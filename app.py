@@ -60,11 +60,11 @@ tools = [job_advice]
 # -----------------------------
 # 2. Initialize Model
 # -----------------------------
-Gemini_API_Key = os.environ.get("Gemini_API_Key")
+Gemini_API_Key = os.environ.get("GOOGLE_API_Key")
 
 llm = ChatGoogleGenerativeAI(
     model="gemma-4-31b-it",
-    google_api_key=Gemini_API_Key,
+    google_api_key=GOOGLE_API_Key,
     temperature=0.3
 )
 
@@ -307,6 +307,6 @@ def health():
 # -----------------------------
 # 7. Run Server
 # -----------------------------
-if _name_ == "_main_":
+if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
     uvicorn.run(app, host="0.0.0.0", port=port)
